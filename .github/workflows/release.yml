@@ -1,0 +1,31 @@
+# Publishes the zip in release/ on the Releases tab, once per version.
+# It is built beforehand with tools/package.py, because building needs the game's own files.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ["release/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=$(ls release/*.zip)
+          test "$(echo "$zip" | wc -l)" = 1
+          version=$(unzip -p "$zip" manifest.json | jq -er .version_number)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          awk -v v="$version" '/^## /{on=($2==v)} on&&!/^## /' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          printf '\nSHA256 of the zip: `%s`\n' "$(sha256sum "$zip" | cut -d' ' -f1)" >> notes.md
+          gh release create "v$version" "$zip" --target "$GITHUB_SHA" --title "Mimesis Color Customization $version" --notes-file notes.md

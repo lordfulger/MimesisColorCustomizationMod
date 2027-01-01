@@ -60,3 +60,8 @@ After changing a hat or pattern, redraw the pictures and copy `hats.png` and `pa
 dotnet run --project tests/dump -- pictures
 python tools/label_previews.py pictures
 ```
+
+## New version
+Raise the version in `MimesisColors.csproj`, `src/ModMain.cs` and `thunderstore/manifest.json`, describe it in
+`CHANGELOG.md`, build, test, then run `python tools/package.py`. Pushing the zip it puts in `release/` to `main`
+publishes it on the Releases tab.
