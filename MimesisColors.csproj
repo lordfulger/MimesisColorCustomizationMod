@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MimesisColorCustomization</AssemblyName>
+    <RootNamespace>MimesisColors</RootNamespace>
+    <Version>0.10.1</Version>
+    <Authors>Lordfulger</Authors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <!-- Pass -p:GamePath=... or both paths below. -->
+    <GameManagedPath Condition="'$(GameManagedPath)' == ''">$(GamePath)/MIMESIS_Data/Managed</GameManagedPath>
+    <MelonLoaderPath Condition="'$(MelonLoaderPath)' == ''">$(GamePath)/MelonLoader/net35</MelonLoaderPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs;shared/*.cs" />
+    <EmbeddedResource Include="src/hats.png" LogicalName="hats.png" />
+    <EmbeddedResource Include="src/pieces.bin.gz" LogicalName="pieces.bin.gz" />
+    <EmbeddedResource Include="src/patterns.png" LogicalName="patterns.png" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" />
+    <Reference Include="MelonLoader" HintPath="$(MelonLoaderPath)/MelonLoader.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameManagedPath)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="FishNet.Runtime" HintPath="$(GameManagedPath)/FishNet.Runtime.dll" Private="false" />
+    <Reference Include="com.rlabrecque.steamworks.net" HintPath="$(GameManagedPath)/com.rlabrecque.steamworks.net.dll" Private="false" />
+    <Reference Include="com.krafton.gpp.sdk.unity.steam" HintPath="$(GameManagedPath)/com.krafton.gpp.sdk.unity.steam.dll" Private="false" />
+    <Reference Include="Unity.InputSystem" HintPath="$(GameManagedPath)/Unity.InputSystem.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManagedPath)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedPath)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(GameManagedPath)/UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameManagedPath)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(GameManagedPath)/UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameManagedPath)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameManagedPath)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(GameManagedPath)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(GameManagedPath)/UnityEngine.TextRenderingModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

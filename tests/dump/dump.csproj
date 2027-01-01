@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><LangVersion>12.0</LangVersion></PropertyGroup>
+<ItemGroup><Compile Include="../../src/HatShapes.cs;../../src/HatsThemed.cs;../../src/HeadFit.cs;../../src/Patterns.cs;../../src/PatternPainter.cs" /></ItemGroup></Project>
