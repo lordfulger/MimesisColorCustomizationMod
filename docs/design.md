@@ -101,3 +101,8 @@ and only cast a shadow when the camera is inside the head.
 
 - Whether a hat is hidden from its wearer is decided in `beginCameraRendering`, for each camera. Before, one check against `Camera.main` hid player 1's hat from player 2 in splitscreen too.
 - The SplitScreen mod reaches the private fields `_hat` and `_actors`. Keep those names.
+
+## Your own head (0.10.2)
+The first-person model has the head as a part of its own, with a material that only casts a shadow and has no texture.
+SplitScreen swaps in the body's material while player 2's camera draws. The property block stays on the part through
+that swap, so the head is dressed for the body's material all the time. Before, it had no block and showed the original gray hood.

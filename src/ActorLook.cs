@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Mimic.Actors;
 using Mimic.Animation;
+using Mimic.Character;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -38,6 +39,7 @@ namespace MimesisColors
         private Transform? _root;
         private Renderer[] _renderers = System.Array.Empty<Renderer>();
         private Slot[][] _slots = System.Array.Empty<Slot[]>();
+        private PuppetPersonViewModeSwitcher? _firstPerson;
         private BodyGeometry? _geometry;
         private readonly HatOnHead _hat = new HatOnHead();
 
@@ -64,6 +66,7 @@ namespace MimesisColors
                 _renderers = body.Where(r => r is SkinnedMeshRenderer).ToArray();
                 _slots = new Slot[_renderers.Length][];
                 _geometry = null;
+                _firstPerson = root.GetComponentInChildren<PuppetPersonViewModeSwitcher>(true);
             }
 
             if (_geometry == null && look != Look.Original) _geometry = new BodyGeometry(root, _renderers);
@@ -79,9 +82,20 @@ namespace MimesisColors
                         for (int i = 0; i < Materials.Count; i++) renderer.SetPropertyBlock(null, i);
                     _slots[r] = new Slot[Materials.Count];
                 }
-                for (int i = 0; i < Materials.Count; i++) ApplySlot(renderer, i, Materials[i], look, ref _slots[r][i]);
+                for (int i = 0; i < Materials.Count; i++) ApplySlot(renderer, i, ShownMaterial(renderer, Materials[i]), look, ref _slots[r][i]);
             }
             if (_geometry != null) _hat.Apply(Actor, root, _renderers, _geometry, look);
+        }
+
+        /// <summary>
+        /// Your own head only casts a shadow, with a material that has nothing to paint on. SplitScreen gives it the body's
+        /// material while it draws player 2's half, so it is dressed for that one. Your own view ignores it.
+        /// </summary>
+        private Material ShownMaterial(Renderer renderer, Material material)
+        {
+            if (_firstPerson == null || _firstPerson.headRenderer != renderer || _firstPerson.headlessRenderer == null) return material;
+            int texture = material != null ? PropsOf(material).Texture : 0;
+            return texture != 0 && material!.GetTexture(texture) != null ? material : _firstPerson.headlessRenderer.sharedMaterial;
         }
 
         private void ApplySlot(Renderer renderer, int index, Material material, Look look, ref Slot slot)
