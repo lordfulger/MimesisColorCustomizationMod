@@ -1,6 +1,6 @@
 {
   "name": "Mimesis_Color_Customization",
-  "version_number": "0.10.2",
+  "version_number": "0.10.3",
   "website_url": "https://github.com/lordfulger/MimesisColorCustomizationMod",
   "description": "Pick your character's color, pattern and hat. Mimics copy the look of whoever they are impersonating. Works with SplitScreen: player 2 gets their own look, and mimics can copy player 2's look and voice. Bugs and ideas: see the GitHub link.",
   "dependencies": ["LavaGang-MelonLoader-0.7.3"]

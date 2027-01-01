@@ -10,7 +10,7 @@ using Steamworks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(ModMain), "Mimesis Color Customization", "0.10.2", "Lordfulger")]
+[assembly: MelonInfo(typeof(ModMain), "Mimesis Color Customization", "0.10.3", "Lordfulger")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace MimesisColors

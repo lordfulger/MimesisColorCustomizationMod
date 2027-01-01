@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.3
+- Shorter mod page. The mod works exactly like 0.10.2.
+
 ## 0.10.2
 - Splitscreen: player 2 now sees player 1's hood and mask in their chosen colors and patterns. Before, they stayed gray.
 

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>MimesisColorCustomization</AssemblyName>
     <RootNamespace>MimesisColors</RootNamespace>
-    <Version>0.10.2</Version>
+    <Version>0.10.3</Version>
     <Authors>Lordfulger</Authors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultItems>false</EnableDefaultItems>

@@ -43,8 +43,4 @@ the `Mods` folder next to `MIMESIS.exe`.
 `UserData/MelonPreferences.cfg`, section `[MimesisColors]`: `Color`, `PartColors`, `Pattern`, `PatternColor`, `PatternOpacity`, `PiecePatterns`, `Hat`, `HatColor`, `HatFit` and `PanelKey`.
 
 ## Updating
-This mod was called MimesisCustomisation until 0.9.1. Uninstall that one; your saved look stays.
-
-Everyone in the lobby should use the same version. 0.10.2 shows the looks of players with 0.3.0 to 0.10.1. Players with 0.9.2 or older do not see patterns on single pieces. Players with 0.4.1 or older do not see looks from 0.5.0 on.
-
 Built for game version 0.4.3.
