@@ -11,6 +11,8 @@
     <EnableDefaultItems>false</EnableDefaultItems>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
+    <!-- The same source gives the same file, whatever the commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Pass -p:GamePath=... or both paths below. -->
     <GameManagedPath Condition="'$(GameManagedPath)' == ''">$(GamePath)/MIMESIS_Data/Managed</GameManagedPath>
     <MelonLoaderPath Condition="'$(MelonLoaderPath)' == ''">$(GamePath)/MelonLoader/net35</MelonLoaderPath>
