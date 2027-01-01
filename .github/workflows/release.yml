@@ -1,4 +1,5 @@
-# Publishes the zip in release/ on the Releases tab, once per version.
+# Publishes the zip in release/ on the Releases tab and on Thunderstore, once per version.
+# Thunderstore needs the repository secret THUNDERSTORE_TOKEN: a service account token of the Lordfulger team.
 # It is built beforehand with tools/package.py, because building needs the game's own files.
 name: Release
 on:
@@ -42,3 +43,24 @@ jobs:
             exit 0
           fi
           gh release create "v$version" "$zip" --target "$GITHUB_SHA" --title "Mimesis Color Customization $version" --notes-file notes.md
+      - name: Publish on Thunderstore
+        env:
+          TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          if [ -z "$TCLI_AUTH_TOKEN" ]; then
+            echo "::notice::Not uploaded to Thunderstore: the secret THUNDERSTORE_TOKEN is not set."
+            exit 0
+          fi
+          zip=$(ls release/*.zip)
+          version=$(unzip -p "$zip" manifest.json | jq -er .version_number)
+          name=$(unzip -p "$zip" manifest.json | jq -er .name)
+          page="https://thunderstore.io/api/experimental/package/Lordfulger/$name/$version/"
+          status=$(curl -sL -o /dev/null -w '%{http_code}' --retry 3 "$page")
+          case "$status" in
+            200) echo "::notice::$version is already on Thunderstore."; exit 0 ;;
+            404) ;;
+            *) echo "::error::Thunderstore answered $status."; exit 1 ;;
+          esac
+          dotnet tool install --tool-path "$RUNNER_TEMP/tcli" tcli --version 0.2.4
+          "$RUNNER_TEMP/tcli/tcli" publish --config-path thunderstore/thunderstore.toml --file "$zip"

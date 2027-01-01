@@ -1,0 +1,26 @@
+# Where tools on GitHub upload the finished zip to. What the page shows comes from the zip itself.
+[config]
+schemaVersion = "0.0.1"
+
+[general]
+repository = "https://thunderstore.io"
+
+[package]
+namespace = "Lordfulger"
+name = "Mimesis_Color_Customization"
+versionNumber = "0.0.0" # the zip's own version counts
+description = "See manifest.json"
+websiteUrl = "https://github.com/lordfulger/MimesisColorCustomizationMod"
+containsNsfwContent = false
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "../bin"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["mimesis"]
+
+[publish.categories]
+mimesis = ["mods", "tools"]
