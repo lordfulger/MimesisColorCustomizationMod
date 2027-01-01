@@ -4,8 +4,13 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ["release/**", ".github/workflows/release.yml"]
+    paths: ["release/**"]
   workflow_dispatch:
+    inputs:
+      replace:
+        description: Replace the file and notes if this version is already released
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: release
@@ -17,15 +22,23 @@ jobs:
       - name: Publish a new version
         env:
           GH_TOKEN: ${{ github.token }}
+          REPLACE: ${{ inputs.replace }}
         run: |
           zip=$(ls release/*.zip)
           test "$(echo "$zip" | wc -l)" = 1
           version=$(unzip -p "$zip" manifest.json | jq -er .version_number)
-          if gh release view "v$version" >/dev/null 2>&1; then
+          released=no
+          if gh release view "v$version" >/dev/null 2>&1; then released=yes; fi
+          if [ $released = yes ] && [ "$REPLACE" != true ]; then
             echo "v$version is already released."
             exit 0
           fi
           awk -v v="$version" '/^## /{on=($2==v)} on&&!/^## /' CHANGELOG.md > notes.md
           grep -q '[^[:space:]]' notes.md
           printf '\nSHA256 of the zip: `%s`\n' "$(sha256sum "$zip" | cut -d' ' -f1)" >> notes.md
+          if [ $released = yes ]; then
+            gh release upload "v$version" "$zip" --clobber
+            gh release edit "v$version" --notes-file notes.md
+            exit 0
+          fi
           gh release create "v$version" "$zip" --target "$GITHUB_SHA" --title "Mimesis Color Customization $version" --notes-file notes.md
